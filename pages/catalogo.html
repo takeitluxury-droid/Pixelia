@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pixelia — Catálogo</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Pixelia</div>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html">Carrito</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section>
+      <h1 class="hero-title" style="font-size:1.6rem; margin-bottom:0.5rem;">
+        Catálogo completo
+      </h1>
+      <p class="hero-subtitle" style="max-width:38rem;">
+        Filtra por tipo, formato o estilo y encuentra el recurso digital perfecto para tu
+        siguiente lanzamiento.
+      </p>
+    </section>
+
+    <section style="margin-top:2rem;">
+      <div class="filtros">
+        <select id="filtro-tipo">
+          <option value="">Tipo</option>
+          <option value="Plantilla">Plantillas</option>
+          <option value="Kit de branding">Kits de branding</option>
+          <option value="Ebook">Ebooks</option>
+        </select>
+        <select id="filtro-formato">
+          <option value="">Formato</option>
+          <option value="Notion">Notion</option>
+          <option value="Figma">Figma</option>
+          <option value="PDF">PDF</option>
+        </select>
+        <select id="filtro-estilo">
+          <option value="">Estilo</option>
+          <option value="Minimalista">Minimalista</option>
+          <option value="Productividad">Productividad</option>
+        </select>
+      </div>
+
+      <div id="grid-catalogo" class="grid-productos"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Pixelia</p>
+  </footer>
+
+  <script src="../js/productos.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/carrito.js"></script>
+  <script>
+    const grid = document.getElementById("grid-catalogo");
+    const selectTipo = document.getElementById("filtro-tipo");
+    const selectFormato = document.getElementById("filtro-formato");
+    const selectEstilo = document.getElementById("filtro-estilo");
+
+    function filtrarYRenderizar() {
+      grid.innerHTML = "";
+      PRODUCTOS.filter(p => {
+        if (selectTipo.value && p.tipo !== selectTipo.value) return false;
+        if (selectFormato.value && p.formato !== selectFormato.value) return false;
+        if (selectEstilo.value && p.estilo !== selectEstilo.value) return false;
+        return true;
+      }).forEach(p => grid.appendChild(crearCardProducto(p)));
+    }
+
+    selectTipo.addEventListener("change", filtrarYRenderizar);
+    selectFormato.addEventListener("change", filtrarYRenderizar);
+    selectEstilo.addEventListener("change", filtrarYRenderizar);
+
+    filtrarYRenderizar();
+  </script>
+</body>
+</html>

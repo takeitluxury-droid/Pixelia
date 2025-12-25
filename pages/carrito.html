@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pixelia — Carrito</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Pixelia</div>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html">Carrito</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <h1 class="hero-title" style="font-size:1.6rem;">Carrito</h1>
+    <p class="hero-subtitle" style="max-width:32rem;">
+      Revisa tu selección antes de pagar. Después del pago, recibirás tus descargas al instante.
+    </p>
+
+    <section class="section-block">
+      <h2>Resumen</h2>
+      <ul id="lista-carrito" class="lista-carrito"></ul>
+      <p style="margin-top:1rem;">
+        <strong>Total:</strong> <span id="total-carrito">0€</span>
+      </p>
+      <button class="btn-primary" style="margin-top:1rem;" onclick="alert('Aquí integras Stripe o PayPal')">
+        Ir a pagar
+      </button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Pixelia</p>
+  </footer>
+
+  <script src="../js/productos.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/carrito.js"></script>
+  <script>
+    renderCarrito();
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pixelia — Recursos digitales minimalistas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Pixelia</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="pages/catalogo.html">Catálogo</a>
+      <a href="pages/carrito.html">Carrito</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <div>
+        <div class="hero-pill">
+          <span></span> Tienda digital para creadores exigentes
+        </div>
+        <h1 class="hero-title">
+          Plantillas, branding kits y ebooks listos para lanzar.
+        </h1>
+        <p class="hero-subtitle">
+          Una mezcla entre Gumroad y Creative Market: venta directa + catálogo modular, con
+          identidad minimalista.
+        </p>
+        <div class="hero-cta">
+          <a href="pages/catalogo.html" class="btn-primary">Explorar catálogo</a>
+          <a href="pages/producto.html?id=plantilla-minimalista" class="btn-secondary">
+            Ver una ficha de producto
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <p class="section-title">Qué es Pixelia</p>
+        <p style="font-size:0.9rem; color:#d1d5db; line-height:1.6;">
+          Pixelia es una tienda digital minimalista que combina:
+          venta directa con páginas de producto premium y un catálogo modular
+          organizado por tipos, estilos y formatos.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-title">Bloques principales</p>
+      <div class="bloques">
+        <div class="bloque">
+          <h3>Plantillas</h3>
+          <p>Notion, HTML/CSS/JS y sistemas listos para usar.</p>
+        </div>
+        <div class="bloque">
+          <h3>Branding Kits</h3>
+          <p>Identidades visuales minimalistas listas para adaptar.</p>
+        </div>
+        <div class="bloque">
+          <h3>Ebooks</h3>
+          <p>Guías directas sobre productividad, diseño y foco.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-title">Destacados</p>
+      <div id="grid-destacados" class="grid-productos"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Pixelia — mezcla entre Gumroad y Creative Market</p>
+  </footer>
+
+  <script src="js/productos.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/carrito.js"></script>
+  <script>
+    renderDestacados("grid-destacados");
+  </script>
+</body>
+</html>
